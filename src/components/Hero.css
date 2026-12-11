@@ -1,0 +1,228 @@
+.hero {
+  padding-bottom: 24px;
+}
+
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(380px, 58vh, 560px);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 70% at 78% 40%, rgba(196, 154, 92, 0.28), transparent 55%),
+    linear-gradient(125deg, #2a241c 0%, #3a3228 45%, #4a3b2a 100%);
+  color: #f7f3ec;
+  animation: hero-in 0.7s var(--ease);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0.4;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.kraft-plane {
+  position: absolute;
+  right: -8%;
+  top: 10%;
+  width: min(48vw, 520px);
+  height: 120%;
+  background:
+    repeating-linear-gradient(
+      -18deg,
+      rgba(255, 255, 255, 0.04) 0 2px,
+      transparent 2px 10px
+    ),
+    linear-gradient(160deg, rgba(196, 154, 92, 0.35), rgba(54, 54, 54, 0.2));
+  transform: skewX(-8deg);
+}
+
+.box-stack {
+  position: absolute;
+  right: max(6%, calc(50% - 480px));
+  top: 50%;
+  width: min(260px, 40vw);
+  height: 220px;
+  transform: translateY(-50%);
+}
+
+.box {
+  position: absolute;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  animation: float-box 5.5s ease-in-out infinite;
+}
+
+.box-a {
+  width: 58%;
+  height: 44%;
+  left: 8%;
+  top: 18%;
+  border-radius: 4px;
+}
+
+.box-b {
+  width: 48%;
+  height: 36%;
+  right: 6%;
+  bottom: 18%;
+  border-radius: 4px;
+  animation-delay: -1.8s;
+}
+
+.box-c {
+  width: 34%;
+  height: 28%;
+  left: 34%;
+  top: 42%;
+  border-radius: 3px;
+  animation-delay: -3.2s;
+}
+
+@keyframes float-box {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+  mask-image: linear-gradient(90deg, transparent, #000 40%, #000);
+}
+
+.hero-copy {
+  position: relative;
+  padding: 64px 0 88px;
+  max-width: 640px;
+  animation: copy-in 0.75s var(--ease) 0.08s both;
+}
+
+@keyframes copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  color: var(--accent-soft);
+  margin-bottom: 14px;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.hero-copy h1 span {
+  display: block;
+  font-size: 0.58em;
+  font-weight: 650;
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+.hero-sub {
+  max-width: 34ch;
+  color: rgba(247, 243, 236, 0.82);
+  margin-bottom: 28px;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: -36px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-card {
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px 16px;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: 6px;
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.2s ease,
+    box-shadow 0.25s var(--ease);
+}
+
+.hero-card strong {
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+  color: var(--brand);
+}
+
+.hero-card span {
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+.hero-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(154, 107, 47, 0.45);
+  box-shadow: 0 16px 36px rgba(54, 54, 54, 0.12);
+}
+
+@media (max-width: 900px) {
+  .hero-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-copy {
+    padding: 48px 0 72px;
+  }
+
+  .box-stack {
+    opacity: 0.4;
+  }
+
+  .hero-cards {
+    grid-template-columns: 1fr 1fr;
+    margin-top: -28px;
+  }
+}
