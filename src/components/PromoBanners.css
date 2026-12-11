@@ -1,0 +1,111 @@
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+}
+
+.promo-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  min-height: 220px;
+  padding: 32px;
+  display: grid;
+  align-items: center;
+  color: #fff;
+}
+
+.tone-teal {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.18), transparent 40%),
+    linear-gradient(135deg, #1a6f69 0%, #0f3d45 100%);
+}
+
+.tone-navy {
+  background:
+    radial-gradient(circle at 80% 70%, rgba(94, 200, 192, 0.25), transparent 45%),
+    linear-gradient(145deg, #12314a 0%, #0b1c29 100%);
+}
+
+.promo-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 34ch;
+}
+
+.promo-copy h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  letter-spacing: -0.03em;
+  font-weight: 750;
+  margin-bottom: 10px;
+}
+
+.promo-copy p {
+  opacity: 0.88;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.btn-light {
+  background: #fff;
+  color: var(--brand);
+}
+
+.btn-light:hover {
+  background: #e8f7f5;
+}
+
+.promo-art {
+  position: absolute;
+  right: -20px;
+  bottom: -30px;
+  width: 220px;
+  height: 220px;
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+}
+
+.ring-1 {
+  inset: 20px;
+  animation: pulse-ring 4s ease-in-out infinite;
+}
+
+.ring-2 {
+  inset: 48px;
+  animation: pulse-ring 4s ease-in-out infinite 0.6s;
+}
+
+.block {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  transform: translate(-50%, -50%) rotate(18deg);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 800px) {
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+}
