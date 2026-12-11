@@ -1,18 +1,19 @@
 :root {
-  --brand: #0f2a3d;
-  --brand-soft: #1a3d55;
-  --accent: #5ec8c0;
-  --accent-deep: #2a9d94;
-  --ink: #121417;
-  --ink-muted: #5a636c;
-  --line: #e4e8ec;
-  --surface: #ffffff;
-  --surface-muted: #f3f6f8;
-  --surface-dark: #0b1c29;
-  --danger: #c43c3c;
-  --header-h: 72px;
-  --radius: 4px;
-  --shadow-soft: 0 8px 28px rgba(15, 42, 61, 0.08);
+  --brand: #363636;
+  --brand-deep: #1f1f1f;
+  --accent: #9a6b2f;
+  --accent-soft: #c49a5c;
+  --eco: #3d6b54;
+  --ink: #2a2a2a;
+  --ink-muted: #6b6b6b;
+  --line: #ddd8d0;
+  --surface: #f6f4f1;
+  --surface-card: #ffffff;
+  --surface-dark: #2a2a2a;
+  --danger: #b42318;
+  --ok: #2f6b4f;
+  --header-h: 70px;
+  --shadow-soft: 0 12px 32px rgba(54, 54, 54, 0.08);
   --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
     "Noto Sans KR", sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -32,13 +33,17 @@ body {
   margin: 0;
   font-family: var(--font);
   color: var(--ink);
-  background: var(--surface);
-  line-height: 1.5;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(154, 107, 47, 0.08), transparent 50%),
+    linear-gradient(180deg, #f8f6f3 0%, var(--surface) 40%, #f1efe9 100%);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
 button,
 input,
+textarea,
+select,
 a {
   font: inherit;
 }
@@ -85,12 +90,75 @@ p {
 }
 
 .container {
-  width: min(1280px, calc(100% - 40px));
+  width: min(1180px, calc(100% - 40px));
   margin-inline: auto;
+}
+
+.section {
+  padding: 72px 0;
+}
+
+.section-head {
+  margin-bottom: 32px;
+  max-width: 40rem;
+}
+
+.section-head h2 {
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  letter-spacing: -0.03em;
+  font-weight: 780;
+  color: var(--brand);
+  margin-bottom: 10px;
+}
+
+.section-head p {
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 4px;
+  font-weight: 680;
+  transition:
+    transform 0.2s var(--ease),
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 @media (max-width: 720px) {
   .container {
-    width: min(1280px, calc(100% - 28px));
+    width: min(1180px, calc(100% - 28px));
+  }
+
+  .section {
+    padding: 56px 0;
   }
 }

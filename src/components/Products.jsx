@@ -1,5 +1,5 @@
 import { products } from '../data'
-import './ProductGrid.css'
+import './Products.css'
 
 function ProductArt({ hue }) {
   return (
@@ -7,30 +7,24 @@ function ProductArt({ hue }) {
       className="product-art"
       style={{
         background: `
-          radial-gradient(circle at 30% 25%, hsla(${hue}, 70%, 70%, 0.45), transparent 45%),
-          linear-gradient(160deg, hsl(${hue} 28% 18%), hsl(${hue + 18} 35% 28%))
+          radial-gradient(circle at 28% 24%, hsla(${hue}, 55%, 68%, 0.4), transparent 42%),
+          linear-gradient(155deg, hsl(${hue} 22% 22%), hsl(${hue + 12} 28% 34%))
         `,
       }}
       aria-hidden="true"
     >
       <div className="product-shape" />
-      <div className="product-shine" />
     </div>
   )
 }
 
-export default function ProductGrid() {
+export default function Products() {
   return (
     <section id="products" className="products section">
       <div className="container">
-        <div className="section-head section-head-row">
-          <div>
-            <h2>추천 제품</h2>
-            <p>지금 가장 많이 찾는 박스제작 라인업입니다.</p>
-          </div>
-          <a className="text-link" href="#all">
-            전체 보기
-          </a>
+        <div className="section-head">
+          <h2>제품</h2>
+          <p>싸바리·쇼바리·선물상자부터 맞춤 제작까지, 브랜드에 맞는 패키지를 제안합니다.</p>
         </div>
         <ul className="product-grid">
           {products.map((product) => (
@@ -44,10 +38,8 @@ export default function ProductGrid() {
                   <h3>{product.name}</h3>
                   <p>{product.desc}</p>
                   <div className="product-meta">
-                    <strong>{product.price}원</strong>
-                    <button type="button" className="buy-btn">
-                      구매하기
-                    </button>
+                    <span>{product.meta}</span>
+                    <a href="#quote">견적 요청</a>
                   </div>
                 </div>
               </article>

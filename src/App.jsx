@@ -1,8 +1,9 @@
 import Header from './components/Header'
 import Hero from './components/Hero'
-import CategoryQuickLinks from './components/CategoryQuickLinks'
-import ProductGrid from './components/ProductGrid'
-import PromoBanners from './components/PromoBanners'
+import Company from './components/Company'
+import Products from './components/Products'
+import Equipment from './components/Equipment'
+import Quote from './components/Quote'
 import Footer from './components/Footer'
 import './App.css'
 
@@ -12,9 +13,10 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <CategoryQuickLinks />
-        <ProductGrid />
-        <PromoBanners />
+        <Company />
+        <Products />
+        <Equipment />
+        <Quote />
       </main>
       <Footer />
     </div>
