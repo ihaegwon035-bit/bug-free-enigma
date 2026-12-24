@@ -1,4 +1,4 @@
-import { equipment } from '../data'
+import { useContent } from '../ContentContext'
 import './Equipment.css'
 
 function EquipmentArt({ hue }) {
@@ -28,18 +28,17 @@ function EquipmentArt({ hue }) {
 }
 
 export default function Equipment() {
+  const { equipment } = useContent()
+
   return (
     <section id="equipment" className="equipment section">
       <div className="container">
         <div className="section-head">
-          <h2>가동설비</h2>
-          <p>
-            독일 Kolbus 자동화 라인을 비롯해 금박·톰슨·실사출력까지, 프리미엄 패키지 생산에
-            필요한 설비를 운영합니다.
-          </p>
+          <h2>{equipment.heading}</h2>
+          <p>{equipment.intro}</p>
         </div>
         <ul className="equip-grid">
-          {equipment.map((item) => (
+          {equipment.items.map((item) => (
             <li key={item.id}>
               <article className="equip-card">
                 <EquipmentArt hue={item.hue} />

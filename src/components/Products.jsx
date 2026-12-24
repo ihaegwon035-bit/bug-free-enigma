@@ -1,4 +1,4 @@
-import { products } from '../data'
+import { useContent } from '../ContentContext'
 import './Products.css'
 
 function ProductArt({ hue }) {
@@ -19,15 +19,17 @@ function ProductArt({ hue }) {
 }
 
 export default function Products() {
+  const { products } = useContent()
+
   return (
     <section id="products" className="products section">
       <div className="container">
         <div className="section-head">
-          <h2>제품</h2>
-          <p>싸바리·쇼바리·선물상자부터 맞춤 제작까지, 브랜드에 맞는 패키지를 제안합니다.</p>
+          <h2>{products.heading}</h2>
+          <p>{products.intro}</p>
         </div>
         <ul className="product-grid">
-          {products.map((product) => (
+          {products.items.map((product) => (
             <li key={product.id}>
               <article className="product-card">
                 <div className="product-media">

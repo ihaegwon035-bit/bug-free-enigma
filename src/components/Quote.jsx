@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { productTypes } from '../data'
+import { useContent } from '../ContentContext'
 import './Quote.css'
 
 const initial = {
@@ -43,6 +44,7 @@ function validate(values) {
 }
 
 export default function Quote() {
+  const { quote } = useContent()
   const [values, setValues] = useState(initial)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
@@ -80,19 +82,16 @@ export default function Quote() {
     <section id="quote" className="quote section">
       <div className="container quote-layout">
         <div className="section-head quote-head">
-          <h2>견적문의</h2>
-          <p>
-            제작 수량, 규격, 재질을 알려주시면 담당자가 빠르게 검토 후 연락드립니다.
-            아래 항목을 빠짐없이 작성해 주세요.
-          </p>
+          <h2>{quote.heading}</h2>
+          <p>{quote.intro}</p>
         </div>
 
         <div className="quote-card">
           {submitted ? (
             <div className="quote-success" role="status">
-              <h3>문의가 접수되었습니다</h3>
+              <h3>{quote.successTitle}</h3>
               <p>
-                {values.name}님, 견적 요청을 확인했습니다. 영업일 기준 빠르게 연락드리겠습니다.
+                {values.name}님, {quote.successText}
               </p>
               <button type="button" className="btn btn-primary" onClick={onReset}>
                 새 문의 작성

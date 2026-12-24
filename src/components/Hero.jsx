@@ -1,7 +1,9 @@
-import { company } from '../data'
+import { useContent } from '../ContentContext'
 import './Hero.css'
 
 export default function Hero() {
+  const { hero } = useContent()
+
   return (
     <section className="hero" aria-label="메인 배너">
       <div className="hero-stage">
@@ -15,15 +17,12 @@ export default function Hero() {
           <div className="grain" />
         </div>
         <div className="hero-copy container">
-          <p className="hero-eyebrow">성수동 스마트 박스공장</p>
+          <p className="hero-eyebrow">{hero.eyebrow}</p>
           <h1>
-            {company.brand}
-            <span>싸바리박스 제조전문</span>
+            {hero.title}
+            <span>{hero.subtitleLine}</span>
           </h1>
-          <p className="hero-sub">
-            독일 자동화 설비와 장인정신으로, 브랜드에 맞는 프리미엄 패키지를
-            제작합니다.
-          </p>
+          <p className="hero-sub">{hero.subtitle}</p>
           <div className="hero-cta">
             <a className="btn btn-primary" href="#quote">
               견적문의

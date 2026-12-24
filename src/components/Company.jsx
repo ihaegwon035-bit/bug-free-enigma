@@ -1,21 +1,24 @@
 import { company } from '../data'
+import { useContent } from '../ContentContext'
 import './Company.css'
 
 export default function Company() {
+  const { company: copy } = useContent()
+
   return (
     <section id="company" className="company section">
       <div className="container">
         <div className="section-head">
-          <h2>회사소개</h2>
-          <p>{company.tagline}</p>
+          <h2>{copy.heading}</h2>
+          <p>{copy.tagline}</p>
         </div>
 
         <div className="company-grid">
           <article className="company-intro">
-            <h3>{company.name}</h3>
-            <p>{company.summary}</p>
+            <h3>{copy.name}</h3>
+            <p>{copy.summary}</p>
             <ul className="highlight-list">
-              {company.highlights.map((item) => (
+              {copy.highlights.map((item) => (
                 <li key={item.title}>
                   <strong>{item.title}</strong>
                   <span>{item.text}</span>
