@@ -1,0 +1,135 @@
+.edit-page {
+  min-height: 100vh;
+  padding-bottom: 96px;
+}
+
+.edit-top {
+  background: #2a241c;
+  color: #f7f3ec;
+  padding: 28px 0;
+}
+
+.edit-top-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.edit-kicker {
+  color: var(--accent-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.edit-top h1 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+
+.edit-top p {
+  color: rgba(247, 243, 236, 0.78);
+  max-width: 42ch;
+}
+
+.edit-top-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-ghost-dark {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  background: transparent;
+}
+
+.btn-ghost-dark:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.edit-form {
+  display: grid;
+  gap: 18px;
+  padding: 28px 0 40px;
+}
+
+.edit-card,
+.edit-subcard {
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.edit-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+  color: var(--brand);
+}
+
+.edit-subcard {
+  margin-top: 14px;
+  background: #faf8f5;
+}
+
+.edit-subcard h3 {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.edit-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-weight: 620;
+  color: var(--brand);
+}
+
+.edit-field span {
+  font-size: 0.88rem;
+}
+
+.edit-field input,
+.edit-field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.edit-field textarea {
+  resize: vertical;
+}
+
+.edit-savebar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  background: rgba(246, 244, 241, 0.96);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
+}
+
+.edit-savebar p {
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 720px) {
+  .edit-savebar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

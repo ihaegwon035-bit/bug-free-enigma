@@ -1,0 +1,116 @@
+.company-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.company-intro,
+.company-panel {
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+}
+
+.company-intro h3,
+.company-panel h3 {
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  color: var(--brand);
+}
+
+.company-intro > p {
+  color: var(--ink-muted);
+  margin-bottom: 22px;
+}
+
+.highlight-list {
+  display: grid;
+  gap: 14px;
+}
+
+.highlight-list li {
+  display: grid;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent);
+}
+
+.highlight-list strong {
+  color: var(--brand);
+}
+
+.highlight-list span {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.company-panel dl {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.company-panel dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.company-panel dd {
+  margin: 0;
+  font-weight: 550;
+}
+
+.company-panel small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-muted);
+  font-weight: 500;
+  font-size: 0.86rem;
+}
+
+.company-panel a:hover {
+  color: var(--accent);
+}
+
+.value-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.value-row li {
+  background: linear-gradient(160deg, #3a3228, #2a241c);
+  color: #f7f3ec;
+  border-radius: 10px;
+  padding: 22px 20px;
+}
+
+.value-en {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-soft);
+  margin-bottom: 8px;
+  font-weight: 650;
+}
+
+.value-row h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.value-row p:last-child {
+  color: rgba(247, 243, 236, 0.78);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 900px) {
+  .company-grid,
+  .value-row {
+    grid-template-columns: 1fr;
+  }
+}
